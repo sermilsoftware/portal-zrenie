@@ -1,34 +1,168 @@
 :root {
   --main-bg: #ffffff;
   --text-color: #1a1a1a;
-  --accent-color: #0056b3; /* Насыщенный синий для ссылок */
-  --font-size: 1.25rem; /* Крупный шрифт для удобства */
+  --accent-color: #0056b3; /* Насыщенный синий для ссылок и кнопок */
+  --font-size: 1.3rem; /* Базовый шрифт для лучшей читаемости */
+  --border-color: #ccc;
+}
+
+/* --- РЕЖИМ ВЫСОКОЙ КОНТРАСТНОСТИ --- */
+body.high-contrast {
+  --main-bg: #000000;
+  --text-color: #ffffff;
+  --accent-color: #ffff00; /* Ярко-желтый цвет для ссылок и рамок на черном фоне */
+  --border-color: #ffff00;
 }
 
 body {
   font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
+  font-size: var(--font-size);
+  line-height: 1.7; /* Увеличенный межстрочный интервал */
   color: var(--text-color);
   background-color: var(--main-bg);
   max-width: 50rem;
   margin: 0 auto;
   padding: 2rem 1rem;
+  transition: background-color 0.2s, color 0.2s; /* Плавное переключение темы */
+}
+
+/* Ссылка быстрого перехода для скринридеров */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: var(--accent-color);
+  color: var(--main-bg);
+  padding: 10px 20px;
+  z-index: 100;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+}
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid orange;
+}
+
+/* --- СТРУКТУРА ШАПКИ И НАВИГАЦИИ --- */
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* Контейнер для логотипа и кнопки контрастности */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap; /* Защита от наложения: переносит элементы на узких экранах */
+  gap: 1.5rem;
+}
+
+/* Логотип и название портала */
+.logo-area {
+  margin-bottom: 0;
+  flex: 1 1 300px; /* Позволяет логотипу адаптироваться по ширине */
+}
+.logo-area a {
+  text-decoration: none;
+  color: var(--text-color);
+  display: block;
+}
+.logo-area strong {
+  font-size: 2.2rem;
+  color: var(--accent-color);
+  display: block;
+  line-height: 1.2;
+}
+.logo-area span {
+  display: block;
+  font-size: 1.1rem;
+  margin-top: 0.3rem;
+}
+
+/* Кнопка переключения темы */
+#contrast-toggle {
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: var(--main-bg);
+  color: var(--text-color);
+  border: 3px solid var(--accent-color);
+  border-radius: 6px;
+  margin-bottom: 0;
+  display: inline-block;
+  white-space: nowrap; /* Запрещает перенос текста внутри кнопки */
+}
+#contrast-toggle:focus {
+  outline: 3px solid orange;
+  outline-offset: 4px;
+}
+
+/* Навигация в виде крупных, удобных кнопок-плиток */
+header nav {
+  width: 100%;
+  margin-top: 1rem;
 }
 
 header nav ul {
   display: flex;
+  flex-wrap: wrap;
   list-style: none;
   padding: 0;
-  gap: 1.5rem;
-  border-bottom: 2px solid var(--accent-color);
-  padding-bottom: 1rem;
+  margin: 0;
+  gap: 0.75rem;
+  border-bottom: 3px solid var(--accent-color);
+  padding-bottom: 1.5rem;
 }
 
-h1, h2, h3 { color: #000; margin-top: 2rem; }
+header nav a {
+  display: inline-block;
+  padding: 10px 18px;
+  background-color: var(--accent-color);
+  color: var(--main-bg) !important; /* Текст внутри кнопок всегда контрастен фону */
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 6px;
+  border: 2px solid transparent;
+}
+header nav a:hover {
+  filter: brightness(0.9);
+}
 
-a { color: var(--accent-color); text-decoration-thickness: 2px; }
-a:focus { outline: 3px solid orange; outline-offset: 4px; }
+/* --- ЗАГОЛОВКИ --- */
+h1, h2, h3 { 
+  color: var(--text-color); 
+  margin-top: 2.5rem; 
+  line-height: 1.3;
+}
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.8rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
 
-img { max-width: 100%; height: auto; border-radius: 8px; }
+/* Ссылки в тексте */
+a { 
+  color: var(--accent-color); 
+  text-decoration-thickness: 2px; 
+}
+a:focus { 
+  outline: 3px solid orange; 
+  outline-offset: 4px; 
+}
 
-footer { margin-top: 4rem; border-top: 1px solid #ccc; padding-top: 1rem; font-size: 0.9rem; }
+/* Изображения */
+img { 
+  max-width: 100%; 
+  height: auto; 
+  border-radius: 8px; 
+}
+
+/* Подвал (Footer) */
+footer { 
+  margin-top: 5rem; 
+  border-top: 2px solid var(--border-color); 
+  padding-top: 1.5rem; 
+  font-size: 1rem; 
+}

@@ -3,26 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ title }} | IntronikLab</title>
+  <title>{{ title }} | Портал «Ориентир»</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header>
-    <nav aria-label="Главное меню">
-      <ul style="display: flex; list-style: none; gap: 20px;">
+
+  <!-- Быстрый переход для скринридеров -->
+  <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
+
+  <header role="banner">
+    <!-- Новый контейнер для предотвращения наложения элементов -->
+    <div class="header-top">
+      <div class="logo-area">
+        <a href="/" aria-label="На главную страницу портала Ориентир">
+          <strong>Ориентир</strong>
+          <span>Портал поддержки людей с нарушением зрения</span>
+        </a>
+      </div>
+
+      <!-- Кнопка переключения контрастности -->
+      <button id="contrast-toggle" aria-label="Включить версию для слабовидящих (высокая контрастность)">
+        Версия для слабовидящих
+      </button>
+    </div>
+
+    <!-- Навигация -->
+    <nav role="navigation" aria-label="Основное меню">
+      <ul>
         <li><a href="/">Главная</a></li>
-        <li><a href="/services/">Услуги</a></li>
-        <li><a href="/contacts/">Контакты</a></li>
+        <li><a href="/lost-sight/">Потеря зрения</a></li>
+        <li><a href="/podcasts/">Подкасты</a></li>
+        <li><a href="/relatives/">Родственникам</a></li>
+        <li><a href="/parents/">Родителям</a></li>
+        <li><a href="/volunteers/">Волонтёрам</a></li>
+        <li><a href="/organizations/">Организациям</a></li>
+        <li><a href="/contacts/">Полезные ресурсы</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" role="main" tabindex="-1">
     {{ content | safe }}
   </main>
 
-  <footer>
-    <p>&copy; 2026 IntronikLab.ru — Инженер цифровой доступности</p>
+  <footer role="contentinfo">
+    <p>&copy; 2026 гк "Польза" и Портал «Ориентир». Вместе мы найдем правильный путь.</p>
   </footer>
+
+  <!-- Скрипт переключения контрастности -->
+  <script>
+    const btn = document.getElementById('contrast-toggle');
+
+    function applyTheme(isHigh) {
+      if (isHigh) {
+        document.body.classList.add('high-contrast');
+        btn.innerText = "Обычная версия";
+      } else {
+        document.body.classList.remove('high-contrast');
+        btn.innerText = "Версия для слабовидящих";
+      }
+    }
+
+    let isHighContrast = localStorage.getItem('high-contrast') === 'true';
+    applyTheme(isHighContrast);
+
+    btn.addEventListener('click', () => {
+      isHighContrast = !isHighContrast;
+      localStorage.setItem('high-contrast', isHighContrast);
+      applyTheme(isHighContrast);
+    });
+  </script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
-  "name": "introniklab",
+  "name": "portal-zrenie",
   "version": "1.0.0",
-  "description": "Сайт инженера цифровой доступности",
+  "description": "Сайт помощи людям с проблемами зрения",
   "type": "module",
   "scripts": {
     "build": "npx @11ty/eleventy",
